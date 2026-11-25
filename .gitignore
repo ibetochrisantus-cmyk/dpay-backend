@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.db
+dpay.db
+*.sqlite
+*.sqlite3
+.agents/
+.claude/
+.cursor/
+.devin/
+.windsurf/
+generated/
+testing files/
+.DS_Store

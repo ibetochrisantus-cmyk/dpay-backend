@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Car {
+  id           Int      @id @default(autoincrement())
+  name         String?
+  img          String?
+  status       Int?
+  rank         String?
+  price        Int?
+  fine         Int?
+  type         String?
+  order_status String?  @default("None")
+  Orders       Orders[]
+}
+
+model Orders {
+  id        Int     @id @default(autoincrement())
+  img       String
+  userId    Int
+  carId     Int
+  rideType  String
+  pickup    String
+  dropoff   String?
+  payment   String
+  bank      String?
+  acc       String?
+  amount    Int
+  interval  String
+  status    String? @default("pending")
+  createdAt String? @default("datetime('now')")
+  carName   String?
+  Date      String?
+  Car       Car     @relation(fields: [carId], references: [id], onUpdate: NoAction)
+}
+
+model transactions {
+  id                                    Int       @id @default(autoincrement())
+  sender_id                             Int?
+  receiver_id                           Int?
+  amount                                Int
+  created_at                            DateTime? @default(now())
+  users_transactions_receiver_idTousers users?    @relation("transactions_receiver_idTousers", fields: [receiver_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users_transactions_sender_idTousers   users?    @relation("transactions_sender_idTousers", fields: [sender_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model users {
+  id                                           Int            @id @default(autoincrement())
+  email                                        String         @unique(map: "sqlite_autoindex_users_1")
+  password                                     String
+  balance                                      Int?           @default(0)
+  created_at                                   DateTime?      @default(now())
+  username                                     String?
+  transactions_transactions_receiver_idTousers transactions[] @relation("transactions_receiver_idTousers")
+  transactions_transactions_sender_idTousers   transactions[] @relation("transactions_sender_idTousers")
+}
+
